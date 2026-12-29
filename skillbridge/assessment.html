@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment | SkillBridge AI</title>
+
+    <!-- Poppins Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Bell Icon -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar{
+            width: 100%;
+            height: 90px;
+            padding: 0 40px;
+
+            background-color: #FFFFFF;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            box-shadow: 0 3px 15px
+                        rgba(23,37,84,0.08);
+        }
+
+        /* LOGO AND WEBSITE NAME */
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo img{
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .logo h1{
+            font-size: 28px;
+            font-weight: 700;
+            color: #172554;
+            white-space: nowrap;
+        }
+
+        .logo h1 span{
+            color: #F97316;
+        }
+
+        /* MENU */
+
+        .nav-links{
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a{
+            position: relative;
+
+            text-decoration: none;
+            color: #334155;
+
+            font-size: 17px;
+            font-weight: 500;
+
+            white-space: nowrap;
+
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after{
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+
+            width: 0;
+            height: 3px;
+
+            background-color: #F97316;
+            border-radius: 10px;
+
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover{
+            color: #F97316;
+        }
+
+        .nav-links a:hover::after{
+            width: 100%;
+        }
+
+        /* ACTIVE PAGE */
+
+        .nav-links a.active{
+            color: #F97316;
+        }
+
+        .nav-links a.active::after{
+            width: 100%;
+        }
+
+        /* NOTIFICATION AND LOGIN */
+
+        .nav-right{
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .notification{
+            color: #334155;
+            font-size: 22px;
+
+            text-decoration: none;
+
+            transition: color 0.3s ease;
+        }
+
+        .notification:hover{
+            color: #F97316;
+        }
+
+        .login-btn{
+            background-color: #F97316;
+            color: #FFFFFF;
+
+            padding: 10px 25px;
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            text-decoration: none;
+            white-space: nowrap;
+
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover{
+            background-color: #EA580C;
+        }
+
+        /* =========================
+           ASSESSMENT SECTION
+        ========================= */
+
+        .assessment-container{
+            width: 100%;
+            max-width: 1500px;
+
+            margin: auto;
+
+            padding: 18px 5% 25px;
+        }
+
+        /* PAGE HEADING */
+
+        .assessment-header{
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .assessment-header h2{
+            color: #172554;
+
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .assessment-header h2 span{
+            color: #F97316;
+        }
+
+        .assessment-header p{
+            color: #64748B;
+
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        /* SIX CARDS */
+
+        .assessment-grid{
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px 25px;
+        }
+
+        /* INDIVIDUAL CARD */
+
+        .assessment-card{
+            background-color: #FFFFFF;
+
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+
+            padding: 14px;
+
+            display: flex;
+            flex-direction: column;
+
+            box-shadow: 0 4px 15px
+                        rgba(23,37,84,0.06);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .assessment-card:hover{
+            transform: translateY(-4px);
+
+            border-color: #FDBA74;
+
+            box-shadow: 0 8px 22px
+                        rgba(23,37,84,0.12);
+        }
+
+        /* CARD IMAGE */
+
+        .assessment-card img{
+            width: 100%;
+            height: 145px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+        }
+
+        /* CARD ROLE NAME */
+
+        .assessment-card h3{
+            color: #172554;
+
+            font-size: 20px;
+            font-weight: 600;
+
+            text-align: center;
+
+            margin: 8px 0;
+        }
+
+        /* START ASSESSMENT BUTTON */
+
+        .assessment-card button{
+            width: 100%;
+
+            border: none;
+            border-radius: 8px;
+
+            background-color: #F97316;
+            color: #FFFFFF;
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 15px;
+            font-weight: 500;
+
+            padding: 9px 15px;
+
+            cursor: pointer;
+
+            transition: background-color 0.3s ease;
+        }
+
+        .assessment-card button:hover{
+            background-color: #EA580C;
+        }
+
+        /* =========================
+           DESKTOP SCREEN HEIGHT
+           ADJUSTMENT
+        ========================= */
+
+        @media (min-width: 901px){
+
+            .assessment-container{
+                height: calc(100vh - 90px);
+
+                display: flex;
+                flex-direction: column;
+            }
+
+            .assessment-grid{
+                flex: 1;
+
+                min-height: 0;
+
+                grid-template-rows:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .assessment-card{
+                min-height: 0;
+            }
+
+            .assessment-card img{
+                flex: 1;
+
+                min-height: 0;
+
+                height: auto;
+            }
+
+            .assessment-card h3,
+            .assessment-card button{
+                flex-shrink: 0;
+            }
+
+        }
+
+        /* SMALL LAPTOP */
+
+        @media (min-width: 901px)
+               and (max-height: 750px){
+
+            .assessment-container{
+                padding-top: 12px;
+                padding-bottom: 16px;
+            }
+
+            .assessment-header{
+                margin-bottom: 12px;
+            }
+
+            .assessment-header h2{
+                font-size: 26px;
+            }
+
+            .assessment-header p{
+                font-size: 14px;
+            }
+
+            .assessment-grid{
+                gap: 12px 20px;
+            }
+
+            .assessment-card{
+                padding: 10px;
+            }
+
+            .assessment-card h3{
+                font-size: 18px;
+                margin: 6px 0;
+            }
+
+            .assessment-card button{
+                font-size: 14px;
+                padding: 7px 15px;
+            }
+
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px){
+
+            .navbar{
+                height: auto;
+                min-height: 90px;
+                flex-wrap: wrap;
+                gap: 20px;
+                padding: 15px 25px;
+            }
+
+            .nav-links{
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .assessment-grid{
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 550px){
+
+            .assessment-container{
+                padding: 20px 15px;
+            }
+
+            .assessment-header h2{
+                font-size: 25px;
+            }
+
+            .assessment-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .assessment-card img{
+                height: 170px;
+            }
+
+            .logo h1{
+                font-size: 24px;
+            }
+
+            .nav-links a{
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR START
+    ========================= -->
+
+    <nav class="navbar">
+
+        <!-- LOGO -->
+
+        <a href="index.html" class="logo">
+
+            <img src="images/logo.jpg"
+                 alt="SkillBridge AI Logo">
+
+            <h1>SkillBridge <span>AI</span></h1>
+
+        </a>
+
+        <!-- NAVIGATION LINKS -->
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="dashboard.html">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="assessment.html"
+                   class="active">
+                    Assessment
+                </a>
+            </li>
+
+            <li>
+                <a href="job.html">
+                    Job Opportunities
+                </a>
+            </li>
+
+            <li>
+                <a href="about.html">
+                    About
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- NOTIFICATION AND LOGIN -->
+
+        <div class="nav-right">
+
+            <a href="notification.html"
+               class="notification"
+               title="Notifications"
+               aria-label="Notifications">
+
+                <i class="fa-regular fa-bell"></i>
+
+            </a>
+
+            <a href="login.html"
+               class="login-btn">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- NAVBAR END -->
+
+
+    <!-- =========================
+         ASSESSMENT SECTION
+    ========================= -->
+
+    <main class="assessment-container">
+
+        <!-- HEADING -->
+
+        <div class="assessment-header">
+
+            <h2>
+                Skill <span>Assessment</span>
+            </h2>
+
+            <p>
+                Choose your skill and start your assessment
+            </p>
+
+        </div>
+
+
+        <!-- SIX ASSESSMENT CARDS -->
+
+        <div class="assessment-grid">
+
+
+            <!-- CARD 1 : PYTHON DEVELOPER -->
+
+            <div class="assessment-card">
+
+                <img src="images/python.jpg"
+                     alt="Python Developer">
+
+                <h3>Python Developer</h3>
+
+                <button type="button"
+                        onclick="startAssessment()">
+
+                    Start Assessment
+
+                </button>
+
+            </div>
+
+
+            <!-- CARD 2 : JAVA DEVELOPER -->
+
+            <div class="assessment-card">
+
+                <img src="images/java.jpg"
+                     alt="Java Developer">
+
+                <h3>Java Developer</h3>
+
+                <button type="button"
+                        onclick="startAssessment()">
+
+                    Start Assessment
+
+                </button>
+
+            </div>
+
+
+            <!-- CARD 3 : JAVASCRIPT DEVELOPER -->
+
+            <div class="assessment-card">
+
+                <img src="images/javascript.jpg"
+                     alt="JavaScript Developer">
+
+                <h3>JavaScript Developer</h3>
+
+                <button type="button"
+                        onclick="startAssessment()">
+
+                    Start Assessment
+
+                </button>
+
+            </div>
+
+
+            <!-- CARD 4 : SQL DEVELOPER -->
+
+            <div class="assessment-card">
+
+                <img src="images/sql.jpg"
+                     alt="SQL Developer">
+
+                <h3>SQL Developer</h3>
+
+                <button type="button"
+                        onclick="startAssessment()">
+
+                    Start Assessment
+
+                </button>
+
+            </div>
+
+
+            <!-- CARD 5 : ELECTRICIAN -->
+
+            <div class="assessment-card">
+
+                <img src="images/electrician.jpg"
+                     alt="Electrician">
+
+                <h3>Electrician</h3>
+
+                <button type="button"
+                        onclick="startAssessment()">
+
+                    Start Assessment
+
+                </button>
+
+            </div>
+
+
+            <!-- CARD 6 : BACK OFFICE EXECUTIVE -->
+
+            <div class="assessment-card">
+
+                <img src="images/backoffice.jpg"
+                     alt="Back Office Executive">
+
+                <h3>Back Office Executive</h3>
+
+                <button type="button"
+                        onclick="startAssessment()">
+
+                    Start Assessment
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        function startAssessment(){
+
+            window.location.href =
+                "assessment-start.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
